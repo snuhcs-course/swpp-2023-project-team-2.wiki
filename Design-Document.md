@@ -15,28 +15,25 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 # 2. System Design
 ## 2.1. System Architecture
 ![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/01ef9bc8-8a8c-44de-92e6-82c08e42fdbb)
-
-### [**Frontend**] Interactivity, Post Creation, and Reaction Handling
 ***
-#### **Android Studio + Kotlin**
+### [**Frontend**] Interactivity, Post Creation, and Reaction Handling
+### **Android Studio + Kotlin**
 * **Role** : Acts as our core development base where the app is constructed and managed.
 * **Technologies**:
   * **Android Jetpack**: Manages UI elements, navigation, and lifecycle operations.
   * **Retrofit**: Facilitates API calls to backend services, enabling smooth communication and data transfer.
-
-### [**Backend**] User Management, Data Storage, and Processing
 ***
-#### Firebase
+### [**Backend**] User Management, Data Storage, and Processing
+### Firebase
 * **Role** : Secure User Management and Dynamic Data Handling
 * **Technologies**:
   * **Firebase Authentication**: Manages user authentication, ensuring secure access and session management.
   * **Firebase Storage**: Stashes user-uploaded videos and their corresponding recommended emojis.
   * **Firestore**: Handles metadata storage, including user profiles, posts, and potential additional data regarding user interactions.
-#### **PyTorch X3D Model**
+### **PyTorch X3D Model**
 * **Role** : Analyzes user-uploaded short videos, generating the most relevant emoji for representation and reaction purposes.
-
-### [Interaction Overview]
 ***
+### [Interaction Overview]
 #### 1. User Authentication and Session Management
 * Upon login or sign-up, user credentials are authenticated by Firebase Authentication via API calls conducted through Retrofit.
 
