@@ -10,7 +10,7 @@ This platform allows users to interact by posting text content and reacting to p
 * [2. System Design](#2.-System-Design)
 
 # 1. Document Revision History
-### 2023/10/08 version 1.0.0
+2023/10/08 version 1.0.0
 
 # 2. System Design
 ## 2.1. System Architecture
@@ -26,12 +26,14 @@ This platform allows users to interact by posting text content and reacting to p
 
 ### [**Backend**] User Management, Data Storage, and Processing
 ***
-#### Firebase : Secure User Management and Dynamic Data Handling
+#### Firebase
+* **Role** : Secure User Management and Dynamic Data Handling
 * **Technologies**:
   * **Firebase Authentication**: Manages user authentication, ensuring secure access and session management.
   * **Firebase Storage**: Stashes user-uploaded videos and their corresponding recommended emojis.
   * **Firestore**: Handles metadata storage, including user profiles, posts, and potential additional data regarding user interactions.
-#### **PyTorch X3D Model**:Analyzes user-uploaded short videos, generating the most relevant emoji for representation and reaction purposes.
+#### **PyTorch X3D Model**
+* **Role** : Analyzes user-uploaded short videos, generating the most relevant emoji for representation and reaction purposes.
 
 ### [Interaction Overview]
 ***
