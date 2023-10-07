@@ -39,5 +39,15 @@ This platform allows users to interact by posting text content and reacting to p
 * Upon login or sign-up, user credentials are authenticated by Firebase Authentication via API calls conducted through Retrofit.
 
 #### **2. Post Creation and Interaction**
-* [TODO]
-[TODO]
+* Users create posts (simple text) that are stored in Firestore, becoming accessible to other users for interaction.
+
+#### **3. Video Upload and Emoji Recommendation
+* When reacting to a post, users upload a short video, sent to the Server with PyTorch X3D Model through Retrofit.
+* The server processes the video, deduces an appropriate emoji, and sends it back to the user’s app, ensuring an intuitive and engaging reaction experience.
+
+#### **4. Data Storage
+* The original video and its correlating dynamic emoji are securely stored in Firebase Storage.
+* Additional metadata, including user posts and the dynamic emoji-video pair associations, are documented in Firestore.
+
+#### **5. Interaction Display
+* When users view posts and reactions, data (posts, reactions, dynamic emojis) is retrieved from Firestore and Firebase Storage, displayed interactively through the UI powered by Android Jetpack.
