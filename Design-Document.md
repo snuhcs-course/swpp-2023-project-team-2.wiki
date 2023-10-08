@@ -33,7 +33,7 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 * **Technologies**:
   * **Android Jetpack**: Manages UI elements, navigation, and lifecycle operations.
   * **Retrofit**: Facilitates API calls to backend services, enabling smooth communication and data transfer.
-### ** PyTorch **
+### PyTorch
 * **Role** : Analyzes user-uploaded short videos, generating the most relevant emoji for representation and reaction purposes.
 * **Technologies**:
   * **PyTorch Mobile** : A PyTorch library enabling the on-device execution of ML models, ensuring fast inferences and local data privacy.
