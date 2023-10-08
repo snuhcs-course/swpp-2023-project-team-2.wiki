@@ -3,7 +3,7 @@ EmojijHub
 Welcome to the Design Documentation for EmojiHub!
 ---------
 
-EmojiHub allows users to interact by posting text content and reacting to posts using emojis, derived from their uploaded short videos. This guide provides an architectural overview, elucidating the interaction between the app's frontend and backend components and [content2], [content3], ...
+EmojiHub allows users to interact by posting text content and reacting to posts using emojis, derived from their uploaded short videos. This guide provides an architectural overview, elucidating the interaction between the app's frontend and backend components and how the testing will be done.
 
 ## Table of Contents
 * [1. Document Revision History](#1.-Document-Revision-History)
