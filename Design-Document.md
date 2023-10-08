@@ -24,8 +24,21 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 ### 2.2.2. Backend Class Diagram
 ![EmojiHub-Backend class diagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/baad633e-396e-4281-a4a7-c41cad4f51a8)
 
+The backend class diagram includes five entities, their attributes and functions
+
+The entities are: 
+
+- User
+- Emoji
+- Reaction
+- Post
+
 ### 2.2.3. DB schema
 ![EmojiHub-DB Model Schema drawio (1)](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/0f68bea6-d2b3-4c49-96ea-27a766389293)
+
+The DB model includes four entities and outlines their relationship. (All relationships are one-to-many).
+
+The entities are **User**, **Emoji**, **Reaction** and **Post**
 
 ## 2.3. Implemetation Details
 ### 2.3.1. Frontend : Interactivity, Post Creation, and Reaction Handling
