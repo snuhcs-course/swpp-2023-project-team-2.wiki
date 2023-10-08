@@ -18,11 +18,10 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 
 ## 2.2. Class Diagram and Data Models
 ### 2.2.1. Frontend Class Diagram
-[TODO] 사진 넣어주세요 + 4~5줄 정도의 description
+![a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/7dc98244-11f9-48a2-b60f-f4dc1008b506)
+
 
 ### 2.2.2. Backend Class Diagram
-[TODO] 사진 넣어주세요 + 4~5줄 정도의 description
-
 ![EmojiHub-Backend class diagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/baad633e-396e-4281-a4a7-c41cad4f51a8)
 
 ### 2.2.3. DB schema
