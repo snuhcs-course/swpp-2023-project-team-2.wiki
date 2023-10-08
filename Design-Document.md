@@ -14,44 +14,63 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 
 # 2. System Design
 ## 2.1. System Architecture
-![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/01ef9bc8-8a8c-44de-92e6-82c08e42fdbb)
-***
-### [**Frontend**] Interactivity, Post Creation, and Reaction Handling
+![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/b5a56b12-126e-4552-9169-2d490fd7d204)
+
+## 2.2. Class Diagram and Data Models
+### 2.2.1. Frontend Class Diagram
+[TODO] 사진 넣어주세요 + 4~5줄 정도의 description
+
+### 2.2.2. Backend Class Diagram
+[TODO] 사진 넣어주세요 + 4~5줄 정도의 description
+
+### 2.2.3. DB schema
+[TODO] 사진 넣어주세요 + 4~5줄 정도의 description
+
+## 2.3. Implemetation Details
+### 2.3.1. Frontend : Interactivity, Post Creation, and Reaction Handling
 ### **Android Studio + Kotlin**
 * **Role** : Acts as our core development base where the app is constructed and managed.
 * **Technologies**:
   * **Android Jetpack**: Manages UI elements, navigation, and lifecycle operations.
   * **Retrofit**: Facilitates API calls to backend services, enabling smooth communication and data transfer.
-***
-### [**Backend**] User Management, Data Storage, and Processing
+### ** PyTorch **
+* **Role** : Analyzes user-uploaded short videos, generating the most relevant emoji for representation and reaction purposes.
+* **Technologies**:
+  * **PyTorch Mobile** : A PyTorch library enabling the on-device execution of ML models, ensuring fast inferences and local data privacy.
+  * **PyTorch X3D Model** :  A pre-trained model optimized for video understanding, aiding in the real-time prediction of emojis based on short user-uploaded videos.
+### Frontend APIs
+[TODO]
+### 2.3.2. Backend : User Management, Data Storage, and Processing
 ### Firebase
 * **Role** : Secure User Management and Dynamic Data Handling
 * **Technologies**:
   * **Firebase Authentication**: Manages user authentication, ensuring secure access and session management.
   * **Firebase Storage**: Stashes user-uploaded videos and their corresponding recommended emojis.
   * **Firestore**: Handles metadata storage, including user profiles, posts, and potential additional data regarding user interactions.
-### **PyTorch X3D Model**
-* **Role** : Analyzes user-uploaded short videos, generating the most relevant emoji for representation and reaction purposes.
+### **Spring Boot**
+* **Role** : Facilitating backend logic, API management, and enhancing the coordination between Firestore and frontend.
+### Backend APIs
+[TODO]
 ***
 ### [Interaction Overview]
 #### 1. User Authentication and Session Management
-* Upon login or sign-up, user credentials are authenticated by Firebase Authentication via API calls conducted through Retrofit.
+* Upon login or sign-up, user credentials are authenticated by Firebase Authentication via API calls.
 
-#### 2. Post Creation and Interaction
-* Users create posts (simple text) that are stored in Firestore, becoming accessible to other users for interaction.
+#### 2. Post Creation
+* Users create posts (simple text) that are stored in Firestore via Retrofit, becoming accessible to other users for interaction.
 
 #### 3. Video Upload and Emoji Recommendation
-* When reacting to a post, users upload a short video, sent to the Server with PyTorch X3D Model through Retrofit.
-* The server processes the video, deduces an appropriate emoji, and sends it back to the user’s app, ensuring an intuitive and engaging reaction experience.
+* When reacting to a post, users upload a short video, and processed by PyTorch Mobile with X3D Model, then recommends an emoji by on-device ML.
+* The short video is stored into Firebase storage and the reference to the video in Firebase storage along with the recommended emoji is  also stored.
 
-#### 4. Data Storage
-* The original video and its correlating dynamic emoji are securely stored in Firebase Storage.
-* Additional metadata, including user posts and the dynamic emoji-video pair associations, are documented in Firestore.
-
-#### 5. Interaction Display
+#### 4. View Posts
+* Retrieves posts and related data (e.g., video URLs, emojis) from Firestore using Retrofit.
 * When users view posts and reactions, data (posts, reactions, dynamic emojis) is retrieved from Firestore and Firebase Storage, displayed interactively through the UI powered by Android Jetpack.
 
-<br/><br/>
+#### 5. Reacting to post
+* Users can choose or upload a video for a reaction.
+* If users upload a video, X3D predicts the corresponding emoji, making users to react to a post with recommended emoji - short video pair.
+* If users choose to use a dynamic emoji created before, users can select a dynamic emoji from their created dynamic emoji list.
 
 # 3. Testing Plan
 ## 3.1 Unit Testing & Integration Testing
