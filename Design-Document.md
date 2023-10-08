@@ -25,8 +25,6 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 ![EmojiHub-Backend class diagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/baad633e-396e-4281-a4a7-c41cad4f51a8)
 
 ### 2.2.3. DB schema
-[TODO] 사진 넣어주세요 + 4~5줄 정도의 description
-
 ![EmojiHub-DB Model Schema drawio (1)](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/0f68bea6-d2b3-4c49-96ea-27a766389293)
 
 ## 2.3. Implemetation Details
@@ -66,27 +64,17 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 ### **Spring Boot**
 * **Role** : Facilitating backend logic, API management, and enhancing the coordination between Firestore and frontend.
 ### Backend APIs
-<html>
-<body>
-<!--StartFragment-->
-Model | API | GET | POST | PUT | DELETE
--- | -- | -- | -- | -- | --
-User | /api/signup |   | create new user |   |  
-  | /api/login |   | log in |   |  
-  | /api/logout |   | log out |   |  
-Emoji | /api/emoji | view all emojis | create a new custom dynamic emoji |   |  
-  | /api/emoji/:emoji_id | view a specified emoji |   |   | delete a specified emoji
-Post | /api/post | view all posts | create a new post |   |  
-  | /api/post/:post_id | view a specified post |   | update a specified post | delete a specified post
-Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  
-  | /api/reaction/:reaction_id | view a specified reaction |   |   | remove a specified reaction from a post
-
-
-<!--EndFragment-->
-</body>
-</html>
-
-***
+|Model | API | GET | POST | PUT | DELETE|
+|--- | --- | --- | --- | --- | ---|
+|User | /api/signup |   | create new user |   |  |
+|  | /api/login |   | log in |   |  |
+|  | /api/logout |   | log out |   |  |
+|Emoji | /api/emoji | view all emojis | create a new custom dynamic emoji |   |  |
+|  | /api/emoji/:emoji_id | view a specified emoji |   |   | delete a specified emoji|
+|Post | /api/post | view all posts | create a new post |   |  |
+|  | /api/post/:post_id | view a specified post |   | update a specified post | delete a specified post|
+|Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  |
+|  | /api/reaction/:reaction_id | view a specified reaction |   |   | remove a specified reaction from a post|
 ### [Interaction Overview]
 #### 1. User Authentication and Session Management
 * Upon login or sign-up, user credentials are authenticated by Firebase Authentication via API calls.
