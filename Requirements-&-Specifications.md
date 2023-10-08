@@ -182,3 +182,7 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 
 
 # User Interface Requirements
+### ![Login & Signup](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/Login_Signup.png)
+### ![Feed Tab](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/Feed_Tab.png)
+### ![Emoji Tab](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/Emoji_Tab.png)
+### ![Profile Tab](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/Profile_Tab.png)
