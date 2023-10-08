@@ -28,6 +28,8 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 ### 2.2.3. DB schema
 [TODO] 사진 넣어주세요 + 4~5줄 정도의 description
 
+![EmojiHub-DB Model Schema drawio (1)](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/0f68bea6-d2b3-4c49-96ea-27a766389293)
+
 ## 2.3. Implemetation Details
 ### 2.3.1. Frontend : Interactivity, Post Creation, and Reaction Handling
 ### **Android Studio + Kotlin**
