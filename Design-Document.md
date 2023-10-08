@@ -51,26 +51,6 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 * **Role** : Facilitating backend logic, API management, and enhancing the coordination between Firestore and frontend.
 ### Backend APIs
 [TODO]
-<html>
-<body>
-<!--StartFragment-->
-
-Model | API | GET | POST | PUT | DELETE
--- | -- | -- | -- | -- | --
-User | /api/signup |   | create new user |   |  
-  | /api/login |   | log in |   |  
-  | /api/logout |   | log out |   |  
-Emoji | /api/emoji | view all emojis | create a new custom dynamic emoji |   |  
-  | /api/emoji/:emoji_id | view a specified emoji |   |   | delete a specified emoji
-Post | /api/post | view all posts | create a new post |   |  
-  | /api/post/:post_id | view a specified post |   | update a specified post | delete a specified post
-Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  
-  | /api/reaction/:reaction_id | view a specified reaction |   |   | remove a specified reaction from a post
-
-
-<!--EndFragment-->
-</body>
-</html>
 ***
 ### [Interaction Overview]
 #### 1. User Authentication and Session Management
