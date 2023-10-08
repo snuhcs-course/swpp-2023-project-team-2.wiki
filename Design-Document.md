@@ -42,7 +42,20 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
   * **PyTorch Mobile** : A PyTorch library enabling the on-device execution of ML models, ensuring fast inferences and local data privacy.
   * **PyTorch X3D Model** :  A pre-trained model optimized for video understanding, aiding in the real-time prediction of emojis based on short user-uploaded videos.
 ### Frontend APIs
-[TODO]
+|Class|Method|Parameter|return|Description|
+|:---|:---|:---|:---|:---|
+|LoginActivity|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
+|RegisterActivity|register()|userID: String<br/>password: String<br/>email</b>: String|         |Registers a new user account.|
+|DynamicEmojiFeedActivity|save()|emojiId: String<br/>videoUri: Uri</b>|         |Stores the dynamic emoji and its associated video.|
+|PostFeedActivity|fetchReaction()|postId: String|List\<Reaction\>|Retrieves reactions for a specific post.|
+|PostFeedActivity|reactWithSavedEmoji()|postId: String<br/>emojiId</b>: String|         |Reacts to a post with a previously saved dynamic emoji.|
+|PostFeedActivity|reactWithNewEmoji()|postId: String<br/>videoUr</b>i: Uri|         | Reacts to a post with a new emoji generated from the provided video.|
+|PostActivity|uploadPost()|content: String<br/>userId</b>: String|         |Uploads a new post.|
+|ViewUserProfileActivity|deleteAccount()|userId: String <br/>password : String</b>|         |Deletes the user’s account.|
+|createAndReactEmojiActivity|uploadVideo()|videoUri: Uri|         |Uploads a video and returns its reference ID.|
+|createAndReactEmojiActivity|createDynamicEmoji()|videoUri: Uri|         |Creates a new dynamic emoji from a video.|
+
+
 ### 2.3.2. Backend : User Management, Data Storage, and Processing
 ### Firebase
 * **Role** : Secure User Management and Dynamic Data Handling
@@ -56,7 +69,6 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 <html>
 <body>
 <!--StartFragment-->
-
 Model | API | GET | POST | PUT | DELETE
 -- | -- | -- | -- | -- | --
 User | /api/signup |   | create new user |   |  
