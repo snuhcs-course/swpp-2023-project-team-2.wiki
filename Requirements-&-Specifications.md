@@ -1,5 +1,6 @@
 # Document Revision History
-`2023-10-08` Initial Requirements & Specifications draft w/o Use Cases and UI Requirements.
+`2023-10-08` Initial Requirements & Specifications draft w/o Use Cases and UI Requirements.<br/>
+`2023-10-08 15:52` Added Use Cases.
 <br/><br/>
 
 
@@ -40,65 +41,110 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 ### 1. Make Customized Dynamic Emoji
 | Goal     |     **Make customized dynamic emoji using ML inference and save it to collection or share it to Emoji-Hub**      |
 |-------------------|---------------------------------|
-| Primary actor            | User      |
+| Primary actor            | Registered user      |
 | Preconditions     | User is at the login screen |
-| Success end | 
-| Failure end |
+| Success end | Dynamic emoji is created & user saves it to collection or shares it to Emoji-Hub (optional depends on user's choice)
+| Failure end | Dynamic emoji is not created
 | |
-| Main success scenario |
-| Extensions<br/> (error scenarios) |
+| Main success scenario | 1. User enters userId and password. |
+| | 2. System verifies and log user in. |
+| | 3. User enters the `Emoji` tab and presses `New` button. |
+| | 4. System check user permission on local repository and if it is not permitted yet, system requests user permission on it. |
+| | 5. User permits system can reach his local repository. |
+| | 6. System shows available videos in his local repository. |
+| | 7. User selects a single video to be used for emoji matching. |
+| | 8. System predicts emoji that best represents the video context and make the video-emoji pair to `dynamic emoji`. |
+| | 9. System notifies to user that dynamic emoji is successfully made and recommends user to save it to collection. |
+| | 10. User accept the recommendation. |
+| | 11. System puts the created dynamic emoji to the user's collection. |
+| | 12. System recommends user to share it to Emoji-Hub. |
+| | 13. User accept the recommendation. | 
+| | 14. System puts the created dynamic emoji to DB. |
+| | 15. System re-presents `Emoji` tab.
+| Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
+| | 4a. User dismisses the permission. <br/>&nbsp;&nbsp;4a.1 System returns user to `Emoji` tab. <br/>&nbsp;&nbsp;4a.2 User backs out or tries again. |
+| | 7a. No video is available. <br/>&nbsp;&nbsp;7a.1 System returns user to `Emoji` tab. <br/>&nbsp;&nbsp;7a.2 User backs out or takes/downloads a new video and tries again. <br/>7b. Selected video is too large to be used. <br/>&nbsp;&nbsp;7b.1 System returns user to video selection page. <br/>&nbsp;&nbsp;7b.2 User selects another video with small size or backs out and makes a clip of the video and tries again. |
+| Variations<br/>(alternative scenarios)|  10. If user doesn't accept the recommendation, skip scenario 11.<br/>13. If user doesn't accept the recommendation, skip sscenario 14.
 
---> will be replaced with use case diagram   
+--> use case diagram will be added
 
 ### 2. Save Dynamic Emoji from Emoji-Hub to Personal Collection
 | Goal     |     **Save dynamic emoji from Emoji-Hub to personal collection**      |
 |-------------------|---------------------------------|
-| Primary actor            | User      |
+| Primary actor            | Registered user      |
 | Preconditions     | User is at the login screen |
-| Success end | 
-| Failure end |
+| Success end | The selected dynamic emoji is saved to the user's collection 
+| Failure end | The selected dynamic emoji is not saved to the user's collection 
 | |
-| Main success scenario |
-| Extensions<br/> (error scenarios) |
+| Main success scenario | 1. User enters userId and password. |
+| | 2. System verifies and log user in. |
+| | 3. User enters the `Emoji` tab and browse the emojis by scrolling the screen. |
+| | 4. User clicks the dynamic emoji that he is interested in and presses `save` button. |
+| | 5. System puts the `emoji_id` of the selected emoji to the user's collection. |
+| | 6. System notifies the task success to user and offers an option to navigate to `Profile` tab to see user's updated collection. |
+| | 7. User confirms the option. |
+| | 8. System navigates user to `Profile` tab and shows his updated collection. |
+| Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
+| | 4a. System cannot save the dynamic emoji. <br/>&nbsp;&nbsp;4a.1 System returns user to `Emoji` tab he was looking for. <br/>&nbsp;&nbsp;4a.2 User backs out or tries again. |
+| | 8a. Collection is not updated. <br/>&nbsp;&nbsp;8a.1 User refreshes the page. <br/>&nbsp;&nbsp;8a.2 System retries to fetch updated user data.
+| Variations<br/>(alternative scenarios)| 7. User dismisses the option and remains on `Emoji` tab.
 
 ### 3. Upload a Post in Feed Tab
 | Goal     |     **upload a post in feed tab**      |
 |-------------------|---------------------------------|
-| Primary actor            | User      |
+| Primary actor            | Registered user      |
 | Preconditions     | User is at the login screen |
-| Success end | 
-| Failure end |
+| Success end | A post is created and shared via `Feed`. |
+| Failure end | A post is not created or is not shared via `Feed` |
 | |
-| Main success scenario |
-| Extensions<br/> (error scenarios) |
+| Main success scenario | 1. User enters userId and password. |
+| | 2. System verifies and log user in. |
+| | 3. User enters the `Feed` tab and presses `create post` button. |
+| | 4. System turns the page to the editable text block. |
+| | 5. User writes a post with text and presses `upload` button. |
+| | 6. System uploads the post to the DB and shows updated `Feed` tab. |
+| Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
+| | 5a. Written post exceeds the word limits. <br/>&nbsp;&nbsp; 5a.1 System notifies that the word limits and the content of the post needs to be reduced. <br/>&nbsp;&nbsp; 5a.2 User backs out or modifies the post and tries again.
 
--> will be replaced with use case diagram
+--> use case diagram will be added
 
 ### 4. React to a Post using a Dynamic Emoji
 | Goal     |     **React to a post using a dynamic emoji**      |
 |-------------------|---------------------------------|
-| Primary actor            | User      |
+| Primary actor            |  Registered user      |
 | Preconditions     | User is at the login screen |
-| Success end | 
-| Failure end |
+| Success end | Reaction to a post is made. |
+| Failure end | Reaction to a post is not made. |
 | |
-| Main success scenario |
-| Extensions<br/> (error scenarios) |
+| Main success scenario | 1. User enters userId and password. |
+| | 2. System verifies and log user in. |
+| | 3. User enters the `Feed` tab and presses `add-emoji-like-icon`. |
+| | 4. System shows the list of available dynamic emojis from user's collection. |
+| | 5. User selects a dynamic emoji to be shared from the list. |
+| | 6. System add the reaction info to the post and visualize the user's reaction on post. |
+| Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
+| | 4a. User doesn't have dynamic emoji in his collection. <br/>&nbsp;&nbsp;4a.1 User backs out or performs `Use Case #1` or `Use Case #2` to add dynamic emoji to his collection. <br/>&nbsp;&nbsp;4a.2 User tries again with updated collection. |
 
--> will be replaced with use case diagram
+--> use case diagram will be added
 
 ### 5. Browse Posts in Feed Tab and See Dynamic Emoji Reactions
 | Goal     |     **Browse posts in feed tab and see collection of dynamic emoji reactions related to each post**      |
 |-------------------|---------------------------------|
 | Primary actor            | User      |
 | Preconditions     | User is at the login screen |
-| Success end | 
-| Failure end |
+| Success end | A collection of dynamic emoji reactions are displayed. |
+| Failure end | A collection of dynamic emoji reactions are not displayed. |
 | |
-| Main success scenario |
-| Extensions<br/> (error scenarios) |
+| Main success scenario |1. User enters userId and password. |
+| | 2. System verifies and log user in. |
+| | 3. User enters the `Feed` tab and makes a long tab on the post he wants to see other users' reactions. |
+| | 4. System gets the lists of dynamic emoji reactions of the post and display them on a new page. <br/>Reactions are classified with representative emojis which are also displayed in header. |
+| | 5. User presses a specific emoji, let's say :smile: as an example. |
+| | 6. System only selects reactions with :smile: emoji and display them. |
+| Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
+| Variations<br/>(alternative scenarios)| 1. Unregistered user presses `Try EmojiHub!` in login scren.<br/> 2. System allow the user to use the app with limited features. Limited features are:<br/> &nbsp;&nbsp;&nbsp;&nbsp;- Make custom dynamic emojis, Save dynamic emojis to a collection, Upload posts, Make reactions on posts.<br/>&nbsp;&nbsp;&nbsp;&nbsp; - Simly put, `preview mode` user is in `READ ONLY` mode.
 
--> will be replaced with use case diagram
+--> use case diagram will be added
 
 <br/>
 
