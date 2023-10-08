@@ -50,3 +50,49 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 
 #### 5. Interaction Display
 * When users view posts and reactions, data (posts, reactions, dynamic emojis) is retrieved from Firestore and Firebase Storage, displayed interactively through the UI powered by Android Jetpack.
+
+<br/><br/>
+
+# 3. Testing Plan
+## 3.1 Unit Testing & Integration Testing
+
+| | Iteration# | Test Type | Related Frameworks/Tools | Coverage Goal |
+|:---: | :---:| --- | --- | --- |
+| 1 | iter. 2 | Unit Test | Spring Boot, <br/>Firebase Firestore, <br/>Firebase Authentication | **User registration** (Input validation, Password encryption, userID duplicate checking, user account information storage) |
+| 2 | iter. 2 | Unit Test | Spring Boot, <br/>Firebase Firestore, <br/>Firebase Authentication | **Log In** (login credential validation, password verification, token-based authentication) | 
+| 3 | iter. 2 | Unit Test | Spring Boot, <br/>Firebase Firestore, <br/>Firebase Authentication | **Log Out** (invalidate user’s session / token on server-side) |
+| 4 | iter. 2 | Unit Test | Spring Boot, <br/>Firebase Firestore, <br/>Firebase Authentication | **Account Deletion** (user confirmation, data deletion from database, invalidate any remaining sessions or tokens) |
+| 5 | iter. 2 | Unit Test | Kotlin, Android Jetpack | **Log In** page (containing button that maps with **User registration** page) |
+| 6 | iter. 2 | Unit Test | Kotlin, Android Jetpack | **User registration** page |
+| 7 | iter. 2 | Unit Test | Kotlin, Android Jetpack | Profile tab with **Log Out** and **Account Deletion** buttons. |
+| 8 | iter. 2 | Integration Test | Kotlin, Android Jetpack, <br/>Spring Boot,  <br/>Firebase Firestore, <br/>Firebase Authentication | User Authentication using DB server |
+| |
+| 9 | iter. 3 | Unit Test | Spring Boot, <br/>Firebase Firestore, <br/>Firebase Authentication | Add **post creation** functionality |
+| 10 | iter. 3 | Unit Test |  Spring Boot, <br/>Firebase Firestore, <br/>Firebase Authentication | Add **post editing** functionality |
+| 11 | iter. 3 | Unit Test | Kotlin, Android Jetpack | Frontend functionality of **Feed** tab - listing posts, create posts,  edit posts |
+| 12 | iter. 3 | Integratiion Test | Kotlin, Android Jetpack, <br/>Spring Boot,  <br/>Firebase Firestore, <br/>Firebase Authentication | Create, edit, browse posts in Feed tab with several users using DB server. |
+| 13 | iter. 3 | Unit Test | Kotlin, Android Jetpack | Frontend functionality of **Profile** tab - liked emoji collection, created emoji collection |
+| 14 | iter. 3 | Unit Test | Pytorch | Tuning X3D model for emoji classification. Take a short video input and predict its emoji class in high reliability (human feedback based). |
+| |
+| 15 | iter. 4 | Unit Test | Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication | Implement **storaging video with infos(dynamic emoji)** via Firebase Firestore and Firebase Storage. |
+| 16 | iter. 4 | Unit Test | Kotlin, Android Jetpack | Frontend functionality of **Emoji** tab - upload video and recieve dynamic emoji result. |
+| 17 | iter. 4 | Unit Test | Pytorch, TorchScript | Put torchscript style model to app assets, run classification prediction within app. |
+| 18 | iter. 4 | Integration Test | Kotlin, Android Jetpack, <br/>Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication, <br/>Pytorch, TorchScript | Make customized dynamic emoji and store it to DB server. |
+| 19 | iter. 4 | Unit Test | Kotlin, Android Jetpack | Frontend functionality of **Feed** tab - make a reaction on posts |
+| 20 | iter. 4 | Unit Test | Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication | Handling **reactions on posts** in DB query perspective |
+| 21 | iter. 4 | Integration Test | Kotlin, Android Jetpack, <br/>Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication | Make a reaction on post & see other users' reactions |
+| |
+| 22 | iter. 5 | Unit Test | Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication | Implement API query for Emoji-Hub, Profile tab |
+| 23 | iter. 5 | Unit Test | Kotlin, Android Jetpack | Frontend functionality of **Emoji**, **Profile** tab - listing emojis, save emojis |
+| 24 | iter. 5 | Integration Test | Kotlin, Android Jetpack, <br/>Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication | Emoji listing test using DB server |
+| 25 | iter. 5 | Integration Test | Kotlin, Android Jetpack, <br/>Spring Boot, <br/>Firebase Storage, <br/>Firebase Firestore, <br/>Firebase Authentication, <br/>Pytorch, TorchScript | Full Test
+
+## 3.2 Acceptance Testing
+
+| | Related Features | User Acceptance Criteria |
+| :---: | --- | --- |
+| 1 | Make Customized Dynamic Emoji<br/> Share Dynamic Emojis through Emoji-Hub | **Given** that a user is registered, <br/>**when** he is in `Emoji` tab and he presses `New` button and upload his short video from his local repository, <br/>**then** he gets `dynamic emoji` about the video and he can savt it to his *collection*, which is visible in `Profile` tab. And he can also save it to `Emoji-Hub` to share his `dynamic emoji`s to other users.  |
+| 2 | Save Dynamic Emojis with Emoji-Hub | **Given** that a user is registered, <br/>**when** he is in `Emoji` tab of the app and he presses `save` button of an `dynamic emoji`, <br/>**then** the user can save the `dynamic emoji` to his *collection* so that he can use it for reacting to other users’ posts at Feed Tab. |
+| 3 | React with Dynamic Emojis |  **Given** that a user is registered, <br/>**when**he is in `Feed` tab of the app and he presses `add-emoji-like-icon` and select a `dynamic emoji` to be shared from his *collection*, <br/>**then** the reaction is applied to the post and it is visible to registered users and unregistered users with `preview mode`. | 
+| 4 | See Reactions for each Post | **Given** that a user is registered or unregistered with `preview mode`, <br/>**when** he is in `Feed` tab and make a long tap on a post, <br/>**then** post related reactions page will appear in bottom up way. |
+| 5 | See Ractions for each Post<br/>Dynamic Emoji Classification | **Given** that a user is registered or unregistered with `preview mode` and get a reaction page of a post(as `Acceptance Test #4`), <br/>**when** he presses specific emoji class in header, <br/>**then** reactions classified to the emoji *only* will be displayed. |
