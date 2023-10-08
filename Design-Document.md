@@ -1,4 +1,4 @@
-EmojijHub
+EmojiHub
 =========
 Welcome to the Design Documentation for EmojiHub!
 ---------
