@@ -1,6 +1,7 @@
 # Document Revision History
 `2023-10-08` Initial Requirements & Specifications draft w/o Use Cases and UI Requirements.<br/>
 `2023-10-08 15:52` Added Use Cases.
+`2023-10-22` Added details to "Project Abstract" and "User Interface Requirements".
 <br/><br/>
 
 
@@ -9,7 +10,7 @@ The emergence of short-form video content formats like YouTube Shorts and Instag
 
 By embedding short videos into basic emojis, our app will *automatically select* the emoji that best represents the uploaded video. We aim to enhance the expressive capabilities of emojis while allowing users to maintain the essence of emojis. Users will be able to r**eact to text-based feeds with dynamic emojis**, and **share their own dynamic emojis with others!**
 
-We believe that expressing thoughts using emojis and one’s own short videos can engage users more effectively than simply reacting with traditional emojis. Furthermore, users can explore and use the videos matched to emojis by other users, fostering a new emoji ecosystem.
+We believe that expressing thoughts using emojis and one’s own short videos can engage users more effectively than simply reacting with traditional emojis. Furthermore, users can explore and use the videos matched to emojis by other users, fostering a new emoji ecosystem. Users will explore a world of unique expressions, as each traditional emoji comes alive with endless creative possibilities from our community.
 <br/><br/>
 
 
