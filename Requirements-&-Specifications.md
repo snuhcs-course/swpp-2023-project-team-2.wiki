@@ -1,6 +1,6 @@
 # Document Revision History
 `2023-10-08` Initial Requirements & Specifications draft w/o Use Cases and UI Requirements.<br/>
-`2023-10-08 15:52` Added Use Cases.
+`2023-10-08 15:52` Added Use Cases. <br/>
 `2023-10-22` Added details to "Project Abstract" and "User Interface Requirements".
 <br/><br/>
 
