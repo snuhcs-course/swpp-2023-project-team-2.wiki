@@ -183,7 +183,7 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 
 
 # User Interface Requirements
-### ![Login & Signup]()
+### ![Login & Signup](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/Login_Signup.png)
 ### ![Feed Tab](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/Feed_Tab.png)
 Interaction with posts is only through reaction using dynamic emoji (i.e. no likes or comments). Dynamic emoji reactions will be displayed under each post like in the picture above. 
 
