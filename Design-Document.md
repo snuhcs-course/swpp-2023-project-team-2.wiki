@@ -10,11 +10,12 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 * [2. System Design](#2.-System-Design)
 
 # 1. Document Revision History
-2023/10/08 version 1.0.0
+`2023-10-08` version 1.0.0 <br/>
+`2023-10-30` Change system architecture image
 
 # 2. System Design
 ## 2.1. System Architecture
-![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/b5a56b12-126e-4552-9169-2d490fd7d204)
+![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/System_Architecture.png)
 
 ## 2.2. Class Diagram and Data Models
 ### 2.2.1. Frontend Class Diagram
