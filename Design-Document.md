@@ -8,6 +8,7 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 ## Table of Contents
 * [1. Document Revision History](#1.-Document-Revision-History)
 * [2. System Design](#2.-System-Design)
+* [3. Testing Plan](#3.-Testing-Plan)
 
 # 1. Document Revision History
 `2023-10-08` Design Document Created <br/>
