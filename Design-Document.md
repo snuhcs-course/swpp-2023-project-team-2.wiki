@@ -1,4 +1,6 @@
 ![EmojiHub](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/689bcc2e-a2da-4c1f-875c-76a152016f63)
+<br/></br>
+
 <br/>Welcome to the Design Documentation for EmojiHub!</br>
 ---------
 
