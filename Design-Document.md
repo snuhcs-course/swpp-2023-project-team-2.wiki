@@ -20,7 +20,7 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 
 ## 2.2. Class Diagram and Data Models
 ### 2.2.1. Frontend Class Diagram
-![a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/7dc98244-11f9-48a2-b60f-f4dc1008b506)
+![a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/629ca387-7f2b-4f4e-a4e7-ccd1b6796bde)
 
 
 ### 2.2.2. Backend Class Diagram
