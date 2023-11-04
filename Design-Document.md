@@ -1,6 +1,5 @@
-EmojiHub
-=========
-Welcome to the Design Documentation for EmojiHub!
+![EmojiHub](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/689bcc2e-a2da-4c1f-875c-76a152016f63)
+<br/>Welcome to the Design Documentation for EmojiHub!</br>
 ---------
 
 EmojiHub allows users to interact by posting text content and reacting to posts using emojis, derived from their uploaded short videos. This guide provides an architectural overview, elucidating the interaction between the app's frontend and backend components and how the testing will be done.
