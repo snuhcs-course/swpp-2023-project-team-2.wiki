@@ -18,11 +18,14 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 # 2. System Design
 ## 2.1. System Architecture
 ![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/System_Architecture.png)
+Front-end of our app is structured with Jetpack Compose using Kotlin, pytorch, Retrofit and the back end is composed with Firebase and Springboot. We have fine-tuned PyTorch's X3D model to recommend the emoji that best represents the video, and the inference is performed on-device.
+
+
 
 ## 2.2. Class Diagram and Data Models
 ### 2.2.1. Frontend Class Diagram
 ![a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/629ca387-7f2b-4f4e-a4e7-ccd1b6796bde)
-
+The following class diagram represents the relationships and dependencies between various activities and their functions that make up the app.
 
 ### 2.2.2. Backend Class Diagram
 ![EmojiHub-Backend class diagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/58340792/baad633e-396e-4281-a4a7-c41cad4f51a8)
