@@ -1,3 +1,5 @@
+[a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/689bcc2e-a2da-4c1f-875c-76a152016f63)
+
 # Document Revision History
 `2023-10-08` Initial Requirements & Specifications draft w/o Use Cases and UI Requirements.<br/>
 `2023-10-08 15:52` Added Use Cases. <br/>
