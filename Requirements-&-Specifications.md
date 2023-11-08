@@ -4,7 +4,8 @@
 # Document Revision History
 `2023-10-08` Initial Requirements & Specifications draft w/o Use Cases and UI Requirements.<br/>
 `2023-10-08 15:52` Added Use Cases. <br/>
-`2023-10-22` Added details to "Project Abstract" and "User Interface Requirements".
+`2023-10-22` Added details to "Project Abstract" and "User Interface Requirements". <br/>
+`2023-11-08` Selected 5 major user stories and modified remaining TODOs.
 <br/><br/>
 
 
@@ -70,7 +71,6 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 | | 7a. No video is available. <br/>&nbsp;&nbsp;7a.1 System returns user to `Emoji` tab. <br/>&nbsp;&nbsp;7a.2 User backs out or takes/downloads a new video and tries again. <br/>7b. Selected video is too large to be used. <br/>&nbsp;&nbsp;7b.1 System returns user to video selection page. <br/>&nbsp;&nbsp;7b.2 User selects another video with small size or backs out and makes a clip of the video and tries again. |
 | Variations<br/>(alternative scenarios)|  10. If user doesn't accept the recommendation, skip scenario 11.<br/>13. If user doesn't accept the recommendation, skip sscenario 14.
 
---> use case diagram will be added
 
 ### 2. Save Dynamic Emoji from Emoji-Hub to Personal Collection
 | Goal     |     **Save dynamic emoji from Emoji-Hub to personal collection**      |
@@ -110,7 +110,6 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 | Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
 | | 5a. Written post exceeds the word limits. <br/>&nbsp;&nbsp; 5a.1 System notifies that the word limits and the content of the post needs to be reduced. <br/>&nbsp;&nbsp; 5a.2 User backs out or modifies the post and tries again.
 
---> use case diagram will be added
 
 ### 4. React to a Post using a Dynamic Emoji
 | Goal     |     **React to a post using a dynamic emoji**      |
@@ -129,7 +128,6 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 | Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
 | | 4a. User doesn't have dynamic emoji in his collection. <br/>&nbsp;&nbsp;4a.1 User backs out or performs `Use Case #1` or `Use Case #2` to add dynamic emoji to his collection. <br/>&nbsp;&nbsp;4a.2 User tries again with updated collection. |
 
---> use case diagram will be added
 
 ### 5. Browse Posts in Feed Tab and See Dynamic Emoji Reactions
 | Goal     |     **Browse posts in feed tab and see collection of dynamic emoji reactions related to each post**      |
@@ -148,25 +146,27 @@ Therefore, we devised a system where short-form videos are matched with emojis t
 | Extensions<br/> (error scenarios) | 2a. Password is incorrect <br/>&nbsp;&nbsp;2a.1 System returns user to login screen.<br/>&nbsp;&nbsp;2a.2 User backs out or tries again. |
 | Variations<br/>(alternative scenarios)| 1. Unregistered user presses `Try EmojiHub!` in login scren.<br/> 2. System allow the user to use the app with limited features. Limited features are:<br/>&nbsp;&nbsp;&nbsp;&nbsp;- Make custom dynamic emojis, Save dynamic emojis to a collection, Upload posts, Make reactions on posts.<br/>&nbsp;&nbsp;&nbsp;&nbsp;- Simly put, `preview mode` user is in `READ ONLY` mode.
 
---> use case diagram will be added
 
 <br/>
 
 ## User Stories
 
+The main User stories are **#4, #7, #9, #10, #11**. <br/>
+Browsing dynamic emojis in Emoji tab (story #5) and Posting (story #8) are also our key stories, but not accepted for UAT.
+
 | | User Story | User Acceptance Criteria |
 | --- | --- | --- |
-| 1 | **As an** unregistered user, <br/> **I can** create my account using an ID, password, and email, <br/>**so that** I can log in and use the features of EmojiHub. | **Given** that `Sign In` tab appears as user first opens the app, <br/>**when** he presses `create account` button, <br/>**then** a page for creating account appears allowing users to put their ID, password, and E-mail. |
-| 2 | **As a** registered user, <br/>**I can** log in to the EmojiHub, <br/> **so that** I can use abundant features of it. | **Given** that `Sign In` tab appears as user first opens the app, <br/>**when** he fills ID & password and presses `Log In` button, <br/>**then** user authentication has passed and `Feed` tab will be shown as default. |
-| 3 | **As an** unregistered user, <br/>**I can** explore EmojiHub features with `preview mode`, <br/>**so that** I can determine if it is worth to register to the EmojiHub. | **Given** that `Sign In` tab appears as user first opens the app,<br/>**when** he presses `Try EmojiHub!`(***naming should be modified***) button <br/> (***this button should be like "Don't you have account? <br/> `create account` \ `Try EmojiHub`***), <br/>**then** he can use EmojiHub with limited features.<br/>(e.g. save dynamic emoji from `Emoji` tab to user *collection* will be blocked) |
-| 4 | **As a** registered user, <br/>**I can** upload short video(*~5 seconds*) by pressing `New` button in `Emoji` tab, <br/>**so that** I can create `dynamic emoji` and save it to my *collection*.<br/>(***Is it ok just saying "my collection"?***) and also can share it to Emoji-Hub. | **Given** that a user is registered, <br/>**when** he is in `Emoji` tab and he presses `New` button and upload his short video from his local repository, <br/>**then** he gets `dynamic emoji` about the video and he can savt it to his *collection*, which is visible in `Profile` tab. And he can also save it to `Emoji-Hub` to share his `dynamic emoji`s to other users. |
+| 1 | **As an** unregistered user, <br/> **I can** create my account using an ID, password, and email, <br/>**so that** I can log in and use the features of EmojiHub. | **Given** that `SignIn` tab appears as user first opens the app, <br/>**when** he presses `create account` button, <br/>**then** a page for creating account appears allowing users to put their ID, password, and E-mail. |
+| 2 | **As a** registered user, <br/>**I can** log in to the EmojiHub, <br/> **so that** I can use abundant features of it. | **Given** that `SignIn` tab appears as user first opens the app, <br/>**when** he fills ID & password and presses `LogIn` button, <br/>**then** user authentication has passed and `Feed` tab will be shown as default. |
+| 3 | **As an** unregistered user, <br/>**I can** explore EmojiHub features with `preview mode`, <br/>**so that** I can determine if it is worth to register to the EmojiHub. | **Given** that `Sign In` tab appears as user first opens the app,<br/>**when** he presses `start with guest mode` button, <br/>**then** he can use EmojiHub with limited features.<br/>(e.g. save dynamic emoji from `Emoji` tab to user *collection* will be blocked) |
+| **4** | **As a** registered user, <br/>**I can** upload short video(*~5 seconds*) by pressing `transform` button in `Emoji` tab, <br/>**so that** I can create `dynamic emoji` and save it to my *collection*. And also can share it to Emoji-Hub. | **Given** that a user is registered, <br/>**when** he is in `Emoji` tab and he presses `transform` button and upload his short video from his local repository, <br/>**then** he gets `dynamic emoji` about the video and he can savt it to his *collection*, which is visible in `Profile` tab. And he can also save it to `EmojiHub` to share his `dynamic emoji`s to other users. |
 | 5 | **As a** registed user or unregistered user with `preview mode`, <br/>**I can** see the shared `dynamic emoji`s in `Emoji` tab, <br/>**so that** I can browse some amazing `dynamic emoji`s and save something I like. | **Given** that a user is registered or unregistered with `preview mode`, <br/>**when** he is in `Emoji` tab and scroll the screen up and down, <br/>**then** he can browse interesting `dynamic emoji`s. |
 | 6 | **As a** registed user or unregistered user with `preview mode`, <br/>**I can** refresh the shared `dynamic emoji`s in `Emoji` tab by scrolling up at the top of the page, <br/>**so that** I can browse new `dynamic emoji`s and save something I like. | **Given** that a user is registered or unregistered with `preview mode`, <br/>**when** he is in `Emoji` tab and scroll the screen up at the top of the page <br/>**then** he can browse new `dynamic emoji`s. |
-| 7 | **As a** registered user, <br/>**I can** save multiple `dynamic emoji`s made by other users to my *collection*, <br/>**so that** I can use them to react to posts on `Feed` Tab. | **Given** that a user is registered, <br/>**when** he is in `Emoji` tab of the app and he presses `save` button of an `dynamic emoji`, <br/>**then** the user can save the `dynamic emoji` to his *collection* so that he can use it for reacting to other users’ posts at Feed Tab. |
+| **7** | **As a** registered user, <br/>**I can** save multiple `dynamic emoji`s made by other users to my *collection*, <br/>**so that** I can use them to react to posts on `Feed` Tab. | **Given** that a user is registered, <br/>**when** he is in `Emoji` tab of the app and he presses `save` button of an `dynamic emoji`, <br/>**then** the user can save the `dynamic emoji` to his *collection* so that he can use it for reacting to other users’ posts at Feed Tab. |
 | 8 | **As a** registered user, <br/>**I can** upload a post in text form, <br/>**so that** other registered users and unregistered users with `preview mode` can see my post and (only) registered users can react to it in `Feed` tab. | **Given** that a user is registered, <br/>**when** he is in `Feed` tab of the app, after writing some words and pressing `create post` button, <br/>**then** a post will be created and be visible to other users in `Feed` Tab. |
-| 9 | **As a** registered user, <br/>**I can** react to the existing posts with `dynamic emoji`s in my *collection*, <br/>**so that** I can communicate with the post author. | **Given** that a user is registered, <br/>**when** he is in `Feed` tab of the app and he presses `add-emoji-like-icon` and select a `dynamic emoji` to be shared from his *collection*, <br/>**then** the reaction is applied to the post and it is visible to registered users and unregistered users with `preview mode`. |
-| 10 | **As a** registered user or unregistered user with `preview mode`, <br/>**I can** see the reactions related to any post, <br/>**so that** I can find out how other users think and feel about the post. | **Given** that a user is registered or unregistered with `preview mode`, <br/>**when** he is in `Feed` tab and make a long tap on a post, <br/>**then** post related reactions page will appear in bottom up way. |
-| 11 | **As a** registered user or unregistered user with `preview mode`, <br/>**I can** see the reactions on post for *only a single emoji class*, <br/>**so that** I can see reactions on certain mood. | **Given** that a user is registered or unregistered with `preview mode` and get a reaction page of a post(as `Acceptance Criteria #10`), <br/>**when** he presses specific emoji class in header, <br/>**then** reactions classified to the emoji *only* will be displayed. |
+| **9** | **As a** registered user, <br/>**I can** react to the existing posts with `dynamic emoji`s in my *collection*, <br/>**so that** I can communicate with the post author. | **Given** that a user is registered, <br/>**when** he is in `Feed` tab of the app and he presses `add-emoji-like-icon` and select a `dynamic emoji` to be shared from his *collection*, <br/>**then** the reaction is applied to the post and it is visible to registered users and unregistered users with `preview mode`. |
+| **10** | **As a** registered user or unregistered user with `preview mode`, <br/>**I can** see the reactions related to any post, <br/>**so that** I can find out how other users think and feel about the post. | **Given** that a user is registered or unregistered with `preview mode`, <br/>**when** he is in `Feed` tab and make a long tap on a post, <br/>**then** post related reactions page will appear in bottom up way. |
+| **11** | **As a** registered user or unregistered user with `preview mode`, <br/>**I can** see the reactions on post for *only a single emoji class*, <br/>**so that** I can see reactions on certain mood. | **Given** that a user is registered or unregistered with `preview mode` and get a reaction page of a post(as `Acceptance Criteria #10`), <br/>**when** he presses specific emoji class in header, <br/>**then** reactions classified to the emoji *only* will be displayed. |
 
 <br/><br/>
 

@@ -13,7 +13,8 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 
 # 1. Document Revision History
 `2023-10-08` Design Document Created <br/>
-`2023-10-30` Change system architecture image
+`2023-10-30` Change system architecture image <br/>
+`2023-11-08` Updated Frontend APIs and Backend APIs descriptions
 
 # 2. System Design
 ## 2.1. System Architecture
@@ -61,16 +62,22 @@ The entities are **User**, **Emoji**, **Reaction** and **Post**
 ### Frontend APIs
 |Class|Method|Parameter|return|Description|
 |:---|:---|:---|:---|:---|
-|LoginActivity|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
-|RegisterActivity|register()|userID: String<br/>password: String<br/>email</b>: String|         |Registers a new user account.|
-|DynamicEmojiFeedActivity|save()|emojiId: String<br/>videoUri: Uri</b>|         |Stores the dynamic emoji and its associated video.|
-|PostFeedActivity|fetchReaction()|postId: String|List\<Reaction\>|Retrieves reactions for a specific post.|
-|PostFeedActivity|reactWithSavedEmoji()|postId: String<br/>emojiId</b>: String|         |Reacts to a post with a previously saved dynamic emoji.|
-|PostFeedActivity|reactWithNewEmoji()|postId: String<br/>videoUr</b>i: Uri|         | Reacts to a post with a new emoji generated from the provided video.|
-|PostActivity|uploadPost()|content: String<br/>userId</b>: String|         |Uploads a new post.|
-|ViewUserProfileActivity|deleteAccount()|userId: String <br/>password : String</b>|         |Deletes the user’s account.|
-|createAndReactEmojiActivity|uploadVideo()|videoUri: Uri|         |Uploads a video and returns its reference ID.|
-|createAndReactEmojiActivity|createDynamicEmoji()|videoUri: Uri|         |Creates a new dynamic emoji from a video.|
+|UserViewModel|fetchUser()| userId : String |  UserDto     | Fetch user information that matches userID. |
+|UserViewModel|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
+|UserViewModel|registerUser()|userID: String<br/>password: String<br/>email</b>: String|         |Registers a new user account.|
+|UserViewModel|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
+|UserViewModel|logout()| |         | Expire authentication. |
+|UserViewModel|signout()| |         | Delete account. |
+|EmojiViewModel|createEmoji()|videoUri: Uri| Pair<emojiName, emoji> |Creates a new dynamic emoji from a video.|
+|EmojiViewModel|uploadVideo()|videoUri: Uri|         |Uploads a video and returns its reference ID.|
+|EmojiViewModel|save()|emojiId: String<br/>videoUri: Uri</b>|         |Stores the dynamic emoji and its associated video.|
+|PostViewModel|uploadPost()|content: String<br/>userId</b>: String|         |Uploads a new post.|
+|PostViewModel|editPost()|content: String<br/>userId</b>: String<br/>postId</b>: String|         |Edit post content.|
+|PostViewModel|deletePost()|userId</b>: String<br/>postId</b>: String|         |Delete post.|
+|PostViewModel|fetchReaction()|postId: String|List\<Reaction\>|Retrieves reactions for a specific post.|
+|PostViewModel|reactWithSavedEmoji()|postId: String<br/>emojiId</b>: String|         |Reacts to a post with a previously saved dynamic emoji.|
+|PostViewModel|reactWithNewEmoji()|postId: String<br/>videoUr</b>i: Uri|         | Reacts to a post with a new emoji generated from the provided video.|
+
 
 
 ### 2.3.2. Backend : User Management, Data Storage, and Processing
@@ -83,17 +90,21 @@ The entities are **User**, **Emoji**, **Reaction** and **Post**
 ### **Spring Boot**
 * **Role** : Facilitating backend logic, API management, and enhancing the coordination between Firestore and frontend.
 ### Backend APIs
-|Model | API | GET | POST | PUT | DELETE|
-|--- | --- | --- | --- | --- | ---|
-|User | /api/signup |   | create new user |   |  |
-|  | /api/login |   | log in |   |  |
-|  | /api/logout |   | log out |   |  |
-|Emoji | /api/emoji | view all emojis | create a new custom dynamic emoji |   |  |
-|  | /api/emoji/:emoji_id | view a specified emoji |   |   | delete a specified emoji|
-|Post | /api/post | view all posts | create a new post |   |  |
-|  | /api/post/:post_id | view a specified post |   | update a specified post | delete a specified post|
-|Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  |
-|  | /api/reaction/:reaction_id | view a specified reaction |   |   | remove a specified reaction from a post|
+|Model | API | GET | POST | PUT | PATCH | DELETE|
+|--- | --- | --- | --- | --- | ---| --- |
+|User | /api/user | view all users | | | | |
+|  | /api/user/signup |   | create new user |   |  | |
+|  | /api/user/login |   | log in |   |  | | 
+|  | /api/user/logout |   | log out |   |  | |
+|  | /api/user/signout |  |  | | | delete account|
+|Emoji | /api/emoji | view all emojis | create a new custom dynamic emoji |   |  | |
+|  | /api/emoji/:emoji_id | view a specified emoji |   |  |   | delete a specified emoji|
+|  | /api/emoji/save/:emoji_id |  | | save emoji to his collection | | | 
+|  | /api/emoji/unsave/:emoji_id | | | remove saved emoji from his collection | | |
+|Post | /api/post | view all posts | create a new post |   |  | |
+|  | /api/post/:post_id | view a specified post |   |   | update a specified post | delete a specified post|
+|Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  | |
+|  | /api/reaction/:reaction_id | view a specified reaction |   |  |  | remove a specified reaction from a post|
 ### [Interaction Overview]
 #### 1. User Authentication and Session Management
 * Upon login or sign-up, user credentials are authenticated by Firebase Authentication via API calls.
