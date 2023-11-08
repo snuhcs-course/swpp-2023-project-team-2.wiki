@@ -14,7 +14,8 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 # 1. Document Revision History
 `2023-10-08` Design Document Created <br/>
 `2023-10-30` Change system architecture image <br/>
-`2023-11-08` Updated Frontend APIs and Backend APIs descriptions
+`2023-11-08` Updated Frontend APIs and Backend APIs descriptions <br/>
+`2023-11-09` Edit layout of API tables more readable
 
 # 2. System Design
 ## 2.1. System Architecture
@@ -68,9 +69,11 @@ The entities are **User**, **Emoji**, **Reaction** and **Post**
 |UserViewModel|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
 |UserViewModel|logout()| |         | Expire authentication. |
 |UserViewModel|signout()| |         | Delete account. |
+| |
 |EmojiViewModel|createEmoji()|videoUri: Uri| Pair<emojiName, emoji> |Creates a new dynamic emoji from a video.|
 |EmojiViewModel|uploadVideo()|videoUri: Uri|         |Uploads a video and returns its reference ID.|
 |EmojiViewModel|save()|emojiId: String<br/>videoUri: Uri</b>|         |Stores the dynamic emoji and its associated video.|
+| |
 |PostViewModel|uploadPost()|content: String<br/>userId</b>: String|         |Uploads a new post.|
 |PostViewModel|editPost()|content: String<br/>userId</b>: String<br/>postId</b>: String|         |Edit post content.|
 |PostViewModel|deletePost()|userId</b>: String<br/>postId</b>: String|         |Delete post.|
@@ -97,12 +100,15 @@ The entities are **User**, **Emoji**, **Reaction** and **Post**
 |  | /api/user/login |   | log in |   |  | | 
 |  | /api/user/logout |   | log out |   |  | |
 |  | /api/user/signout |  |  | | | delete account|
+| |
 |Emoji | /api/emoji | view all emojis | create a new custom dynamic emoji |   |  | |
 |  | /api/emoji/:emoji_id | view a specified emoji |   |  |   | delete a specified emoji|
 |  | /api/emoji/save/:emoji_id |  | | save emoji to his collection | | | 
 |  | /api/emoji/unsave/:emoji_id | | | remove saved emoji from his collection | | |
+| |
 |Post | /api/post | view all posts | create a new post |   |  | |
 |  | /api/post/:post_id | view a specified post |   |   | update a specified post | delete a specified post|
+| |
 |Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  | |
 |  | /api/reaction/:reaction_id | view a specified reaction |   |  |  | remove a specified reaction from a post|
 ### [Interaction Overview]
