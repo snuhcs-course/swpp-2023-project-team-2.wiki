@@ -15,7 +15,7 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 `2023-10-08` Design Document Created <br/>
 `2023-10-30` Change system architecture image <br/>
 `2023-11-08` Updated Frontend APIs and Backend APIs descriptions <br/>
-`2023-11-09` Edit layout of API tables more readable
+`2023-11-09` Edit layout of API tables more readable <br/>
 `2023-12-03` Add contents in API tables
 # 2. System Design
 ## 2.1. System Architecture
