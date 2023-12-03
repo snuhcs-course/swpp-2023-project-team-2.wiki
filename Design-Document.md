@@ -16,7 +16,7 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 `2023-10-30` Change system architecture image <br/>
 `2023-11-08` Updated Frontend APIs and Backend APIs descriptions <br/>
 `2023-11-09` Edit layout of API tables more readable
-
+`2023-12-03` Add contents in API tables
 # 2. System Design
 ## 2.1. System Architecture
 ![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/System_Architecture.png)
@@ -66,20 +66,23 @@ The entities are **User**, **Emoji**, **Reaction** and **Post**
 |UserViewModel|fetchUser()| userId : String |  UserDto     | Fetch user information that matches userID. |
 |UserViewModel|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
 |UserViewModel|registerUser()|userID: String<br/>password: String<br/>email</b>: String|         |Registers a new user account.|
-|UserViewModel|login()|userId : String <br/> password : String </br>|         |Authenticates a user with their userID and password.|
 |UserViewModel|logout()| |         | Expire authentication. |
 |UserViewModel|signout()| |         | Delete account. |
 | |
 |EmojiViewModel|createEmoji()|videoUri: Uri| Pair<emojiName, emoji> |Creates a new dynamic emoji from a video.|
-|EmojiViewModel|uploadVideo()|videoUri: Uri|         |Uploads a video and returns its reference ID.|
-|EmojiViewModel|save()|emojiId: String<br/>videoUri: Uri</b>|         |Stores the dynamic emoji and its associated video.|
+|EmojiViewModel|uploadEmoji()|emojiUnicode: String <br/> emojiLabel: String <br/> videoFile: File| Boolean |Uploades a new dynamic emoji with a video file.|
+|EmojiViewModel|saveEmoji()|id: String|         |Saves the dynamic emoji and its associated video.|
+|EmojiViewModel|unSaveEmoji()|id: String|         |Unsaves the dynamic emoji and its associated video.|
+|EmojiViewModel|fetchEmojiList()||         |Get list of emojis.|
+|EmojiViewModel|fetchMyCreatedEmojiList()||         |Get list of emojis which the current user created.|
+|EmojiViewModel|fetchMySavedEmojiList()||         |Get list of emojis which the current user saved.|
 | |
 |PostViewModel|uploadPost()|content: String<br/>userId</b>: String|         |Uploads a new post.|
 |PostViewModel|editPost()|content: String<br/>userId</b>: String<br/>postId</b>: String|         |Edit post content.|
 |PostViewModel|deletePost()|userId</b>: String<br/>postId</b>: String|         |Delete post.|
-|PostViewModel|fetchReaction()|postId: String|List\<Reaction\>|Retrieves reactions for a specific post.|
-|PostViewModel|reactWithSavedEmoji()|postId: String<br/>emojiId</b>: String|         |Reacts to a post with a previously saved dynamic emoji.|
-|PostViewModel|reactWithNewEmoji()|postId: String<br/>videoUr</b>i: Uri|         | Reacts to a post with a new emoji generated from the provided video.|
+|PostViewModel|getPostWithId()|id: String|         |Get the post.|
+|PostViewModel|fetchPostList()||         |Get list of posts.|
+|PostViewModel|fetchMyPostList()||         |Get list of posts of the current user.|
 
 
 
@@ -105,6 +108,8 @@ The entities are **User**, **Emoji**, **Reaction** and **Post**
 |  | /api/emoji/:emoji_id | view a specified emoji |   |  |   | delete a specified emoji|
 |  | /api/emoji/save/:emoji_id |  | | save emoji to his collection | | | 
 |  | /api/emoji/unsave/:emoji_id | | | remove saved emoji from his collection | | |
+|  | /api/emoji/me/created | view emojis the current user created | | | | |
+|  | /api/emoji/me/saved | view emojis the current user saved | | | | |
 | |
 |Post | /api/post | view all posts | create a new post |   |  | |
 |  | /api/post/:post_id | view a specified post |   |   | update a specified post | delete a specified post|
