@@ -99,6 +99,7 @@ The entities are **Users**, **Emojis**, **Reactions** and **Post**
 |Model | API | GET | POST | PUT | PATCH | DELETE|
 |--- | --- | --- | --- | --- | ---| --- |
 |User | /api/user | view all users | | | | |
+|  | /api/user/me | view the current user | | | | |
 |  | /api/user/signup |   | create new user |   |  | |
 |  | /api/user/login |   | log in |   |  | | 
 |  | /api/user/logout |   | log out |   |  | |
@@ -112,6 +113,7 @@ The entities are **Users**, **Emojis**, **Reactions** and **Post**
 |  | /api/emoji/me/saved | view emojis the current user saved | | | | |
 | |
 |Post | /api/post | view all posts | create a new post |   |  | |
+|  | /api/post/me | view the current user's posts |  |   |  | |
 |  | /api/post/:post_id | view a specified post |   |   | update a specified post | delete a specified post|
 | |
 |Reaction | /api/reaction/:post_id |   | add a new reaction to post |   |  | |
