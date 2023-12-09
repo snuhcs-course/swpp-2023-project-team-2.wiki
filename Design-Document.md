@@ -17,7 +17,8 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 `2023-11-08` Updated Frontend APIs and Backend APIs descriptions <br/>
 `2023-11-09` Edit layout of API tables more readable <br/>
 `2023-12-03` Add contents in API tables <br/>
-`2023-12-07` Add contents in Backend APIs & Edit Backend Class Diagram/DB schema
+`2023-12-07` Add contents in Backend APIs & Edit Backend Class Diagram/DB schema <br/>
+`2023-12-09` Add Reaction related contents in FrontEnd API
 # 2. System Design
 ## 2.1. System Architecture
 ![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/blob/main/docs/images/System_Architecture.png)
@@ -70,11 +71,11 @@ The entities are **Users**, **Emojis**, **Reactions** and **Post**
 |UserViewModel|logout()| |         | Expire authentication. |
 |UserViewModel|signout()| |         | Delete account. |
 | |
-|EmojiViewModel|createEmoji()|videoUri: Uri| Pair<emojiName, emoji> |Creates a new dynamic emoji from a video.|
+|EmojiViewModel|createEmoji()|videoUri: Uri| Pair<emojiName, emojiUnicode> |Creates a new dynamic emoji from a video.|
 |EmojiViewModel|uploadEmoji()|emojiUnicode: String <br/> emojiLabel: String <br/> videoFile: File| Boolean |Uploades a new dynamic emoji with a video file.|
 |EmojiViewModel|saveEmoji()|id: String|         |Saves the dynamic emoji and its associated video.|
 |EmojiViewModel|unSaveEmoji()|id: String|         |Unsaves the dynamic emoji and its associated video.|
-|EmojiViewModel|fetchEmojiList()||         |Get list of emojis.|
+|EmojiViewModel|fetchEmojiList()||         |Get list of all emojis.|
 |EmojiViewModel|fetchMyCreatedEmojiList()||         |Get list of emojis which the current user created.|
 |EmojiViewModel|fetchMySavedEmojiList()||         |Get list of emojis which the current user saved.|
 | |
@@ -82,9 +83,13 @@ The entities are **Users**, **Emojis**, **Reactions** and **Post**
 |PostViewModel|editPost()|content: String<br/>userId</b>: String<br/>postId</b>: String|         |Edit post content.|
 |PostViewModel|deletePost()|userId</b>: String<br/>postId</b>: String|         |Delete post.|
 |PostViewModel|getPostWithId()|id: String|         |Get the post.|
-|PostViewModel|fetchPostList()||         |Get list of posts.|
+|PostViewModel|fetchPostList()||         |Get list of all posts.|
 |PostViewModel|fetchMyPostList()||         |Get list of posts of the current user.|
-
+| |
+ReactionViewModel | fetchReactionList() | postId: String emojiUnicode: String |   | Get list of reactions on a post
+ReactionViewModel | uploadReaction() | postId: String emojiId: String | Boolean | Add a reaction to a post
+ReactionViewModel | getReactionWithId() | reactionId: String |   | Get the reaction with the specified Id
+ReactionViewModel | deleteReaction() | reactionId: String |   | Delete the reaction with the specified Id
 
 
 ### 2.3.2. Backend : User Management, Data Storage, and Processing
