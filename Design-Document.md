@@ -21,12 +21,15 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 `2023-12-09` Add Reaction related contents in FrontEnd API
 # 2. System Design
 ## 2.1. System Architecture
+ Front-end of our app is structured with Jetpack Compose using Kotlin, pytorch, Retrofit and the back end is composed with Firebase and Springboot. We have fine-tuned PyTorch's X3D model to recommend the emoji that best represents the video, and the inference is performed on-device.
 ![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/91a6bfb3-ea06-4f95-8d99-fa6659536e87)
-fasd
+
+Subsequently, we focused on the performance of broad classification tasks and deployed using OpenAI's CLIP model through the Hugging Face inference endpoint.
+
 ![asf](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/c46988f4-d0a7-4788-998c-9f30d8aee819)
 
 
-Front-end of our app is structured with Jetpack Compose using Kotlin, pytorch, Retrofit and the back end is composed with Firebase and Springboot. We have fine-tuned PyTorch's X3D model to recommend the emoji that best represents the video, and the inference is performed on-device.
+
 
 
 
