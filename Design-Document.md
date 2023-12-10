@@ -21,7 +21,10 @@ EmojiHub allows users to interact by posting text content and reacting to posts 
 `2023-12-09` Add Reaction related contents in FrontEnd API
 # 2. System Design
 ## 2.1. System Architecture
-![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/3813fdc7-7e83-448f-bfca-ff1a08c1dea4)
+![high-level-architecture](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/91a6bfb3-ea06-4f95-8d99-fa6659536e87)
+fasd
+![asf](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/c46988f4-d0a7-4788-998c-9f30d8aee819)
+
 
 Front-end of our app is structured with Jetpack Compose using Kotlin, pytorch, Retrofit and the back end is composed with Firebase and Springboot. We have fine-tuned PyTorch's X3D model to recommend the emoji that best represents the video, and the inference is performed on-device.
 
@@ -29,7 +32,7 @@ Front-end of our app is structured with Jetpack Compose using Kotlin, pytorch, R
 
 ## 2.2. Class Diagram and Data Models
 ### 2.2.1. Frontend Class Diagram
-![a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/629ca387-7f2b-4f4e-a4e7-ccd1b6796bde)
+![a](https://github.com/snuhcs-course/swpp-2023-project-team-2/assets/86061157/8e7e9a1b-dea2-4a66-a892-e485d1c5d5c3)
 The following class diagram represents the relationships and dependencies between various activities and their functions that make up the app.
 
 ### 2.2.2. Backend Class Diagram
